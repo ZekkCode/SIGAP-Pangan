@@ -6,11 +6,13 @@ SIGAP Pangan adalah platform *web intelligence* yang mampu mengumpulkan data dar
 - **Frontend**: Next.js (TypeScript)
 - **Backend**: NestJS (TypeScript)
 - **Database & Auth**: Supabase (PostgreSQL)
-- **AI Service / Data Pipeline**: Python (XGBoost, Prophet)
+- **AI Service / Data Pipeline**: Python (XGBoost, Prophet) yang di-deploy/diintegrasikan menggunakan **Microsoft Azure**
+- **Peta & Visualisasi Geospatial**: **Azure Maps** (Fitur Microsoft Azure)
+- **Deployment & Scheduler**: **Azure Functions** / Cron Worker
 
 ## Struktur Proyek
 
-```text
+```text;
 SIGAP-Pangan/
 ├── frontend/               # Aplikasi web Frontend menggunakan Next.js
 ├── backend/                # API Backend menggunakan NestJS
@@ -28,7 +30,7 @@ SIGAP-Pangan/
 Sistem ini bekerja dari pengambilan data (hulu) hingga visualisasi kepada pengguna (hilir) dengan alur sebagai berikut:
 
 ### 1. Alur Ingestion Data
-- **Proses**: *Scheduler* berjalan setiap hari (pagi & sore) untuk mengambil data eksternal.
+- **Proses**: *Scheduler* (menggunakan **Azure Functions**) berjalan setiap hari (pagi & sore) untuk mengambil data eksternal.
 - **Sumber Data**: 
   - PIHPS BI (harga pangan harian)
   - BMKG API (prakiraan cuaca)
@@ -62,7 +64,7 @@ Sistem ini bekerja dari pengambilan data (hulu) hingga visualisasi kepada penggu
 
 ### 7. Alur Frontend & Interaksi Pengguna (End-user Flow)
 - **Halaman Utama / Landing Dashboard**: Memberikan gambaran cepat mengenai jumlah komoditas dipantau, wilayah risiko tinggi, komoditas paling rawan, tren harga, serta *heatmap*.
-- **Analisis Spesifik (Peta Risiko & Detail Komoditas)**: Pengguna menelusuri data dengan klik *hover*, peta interaktif per-wilayah, maupun filter komoditas spesifik. 
+- **Analisis Spesifik (Peta Risiko & Detail Komoditas)**: Pengguna menelusuri data dengan klik *hover*, peta interaktif per-wilayah (didukung fitur **Azure Maps**), maupun filter komoditas spesifik. 
 - **Alerts Center**: Pengguna bisa melihat notifikasi kenaikan harga, membaca *insight* / alasan di balik tingginya indeks risiko, serta melihat usulan prioritas intervensi.
 
 ## Rancangan Tabel Database (Supabase)
